@@ -4,3 +4,8 @@ _PRIVATE_TODO.md
 .stignore
 .stfolder/
 __pycache__/
+.index_cache/
+# Rebuildable full-text + embedding store (~1 GB). tools/run_pipeline.sh makes it.
+library.db
+library.db-wal
+library.db-shm

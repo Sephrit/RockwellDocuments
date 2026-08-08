@@ -7,6 +7,8 @@ documentation for controls engineers. Built to be hoarded, searched, and shared.
 - **225+ PDFs** organized into numbered category folders (`01_PLCs` … `25_Redundancy`, plus vendor folders `15`–`23`).
 - **`README.md`** — human-readable index, auto-generated, with View/Download links per doc.
 - **`catalog.json`** — machine-readable index (pub #, title, path, size, category). Query this from scripts/agents.
+- **`search.html`** — offline search across what's *inside* the documents: every catalog number they cover, the questions they answer, topics, firmware revisions. One self-contained file, no server. Finds `1769-CRR1` even though no filename contains it. See **`docs/CONTENT_INDEX.md`**.
+- **`catalog_enriched.json`** — the same content index as data, for scripts/agents.
 - **`component_backlog.json`** — the "recipe": every doc with its verified download URL. This is how the library rebuilds itself.
 - **`download_backlog.py`** — zero-dependency, **no-AI** downloader. Reconstitutes the whole library from Rockwell for free.
 - **`docs/CODE_LIBRARIES_AND_PORTAL_SOURCES.md`** — where to get AOIs, EDS files, HMI faceplates, Optix/Wonderware objects (sign-in portals — can't be auto-fetched).

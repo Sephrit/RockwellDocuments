@@ -231,85 +231,26 @@ TEMPLATE = r"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rockwell Document Library — Search</title>
-<style>
-  :root{
-    --bg:#faf9f7; --panel:#fff; --ink:#1b1a18; --muted:#6c6863;
-    --line:#e3ded7; --accent:#b8410e; --accent-soft:#fdf1ea; --chip:#f1ede7;
-  }
-  @media (prefers-color-scheme:dark){
-    :root{--bg:#16151a; --panel:#1e1d23; --ink:#eceaf0; --muted:#9d98a6;
-          --line:#302e38; --accent:#ff8a5c; --accent-soft:#2a1d18; --chip:#2a2832;}
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-       font:15px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
-       -webkit-text-size-adjust:100%}
-  header{position:sticky;top:0;z-index:10;background:var(--bg);
-         border-bottom:1px solid var(--line);padding:14px 18px 12px}
-  h1{margin:0 0 2px;font-size:17px;letter-spacing:-.01em}
-  .sub{color:var(--muted);font-size:12.5px;margin-bottom:10px}
-  #q{width:100%;padding:11px 13px;font-size:16px;border:1px solid var(--line);
-     border-radius:9px;background:var(--panel);color:var(--ink)}
-  #q:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
-  .filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
-  select{padding:6px 9px;font-size:13px;border:1px solid var(--line);
-         border-radius:7px;background:var(--panel);color:var(--ink);max-width:47vw}
-  .count{color:var(--muted);font-size:12.5px;margin-left:auto;align-self:center;
-         white-space:nowrap}
-  .synnote{color:var(--accent);font-size:11.5px;margin-top:6px;min-height:0;
-           opacity:.85;letter-spacing:.01em}
-  .synnote:empty{display:none}
-  main{padding:14px 18px 60px;max-width:1000px}
-  .doc{background:var(--panel);border:1px solid var(--line);border-radius:11px;
-       padding:13px 15px;margin-bottom:9px}
-  .doc h2{margin:0 0 5px;font-size:14.5px;font-weight:600;line-height:1.35}
-  .doc h2 a{color:var(--ink);text-decoration:none}
-  .doc h2 a:hover{color:var(--accent);text-decoration:underline}
-  .meta{color:var(--muted);font-size:12px;margin-bottom:7px;
-        display:flex;gap:7px;flex-wrap:wrap;align-items:center}
-  .meta b{color:var(--accent);font-weight:600}
-  .summary{font-size:13.5px;margin:0 0 8px;color:var(--ink)}
-  .chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
-  .chip{background:var(--chip);border-radius:20px;padding:2px 9px;font-size:11.5px;
-        color:var(--muted);white-space:nowrap}
-  .chip.cat{background:var(--accent-soft);color:var(--accent);font-weight:600;
-            font-variant-numeric:tabular-nums}
-  /* Model-supplied, not found in the pages we read — see docs/CONTENT_INDEX.md */
-  .chip.cat.unver{background:transparent;border:1px dashed currentColor;
-                  opacity:.72;font-weight:500}
-  .chip.cat.unver::after{content:"?";margin-left:3px;font-size:10px;vertical-align:top}
-  details{margin-top:6px}
-  summary{cursor:pointer;font-size:12.5px;color:var(--muted);user-select:none}
-  summary:hover{color:var(--accent)}
-  details ul{margin:6px 0 0;padding-left:19px;font-size:13px}
-  details li{margin:2px 0}
-  mark{background:var(--accent-soft);color:var(--accent);
-       padding:0 2px;border-radius:3px;font-weight:600}
-  .empty{color:var(--muted);text-align:center;padding:48px 0;font-size:14px}
-  #more{display:block;margin:16px auto;padding:9px 20px;font-size:14px;
-        background:var(--panel);color:var(--ink);border:1px solid var(--line);
-        border-radius:8px;cursor:pointer}
-  #more:hover{border-color:var(--accent);color:var(--accent)}
-  @media(max-width:640px){
-    main{padding:12px 12px 60px} header{padding:12px 12px 10px}
-    select{max-width:100%;flex:1 1 44%}
-  }
-</style>
+<style>__STYLE__</style>
+<script>__APPEARANCE__</script>
 </head>
-<body>
+<body class="catalog">
+<a class="skip" href="#results">Skip to results</a>
 <header>
-  <h1>Rockwell Document Library</h1>
-  <div class="sub">__ENRICHED__ of __COUNT__ documents indexed by content · built __GENERATED__</div>
-  <input id="q" type="search" placeholder="Search catalog numbers, questions, topics&nbsp;— try “safe torque off” or “1769-IQ16”" autocomplete="off">
+  <div class="heading"><div><h1>Rockwell Library</h1>
+  <div class="sub">Offline catalog · __ENRICHED__ of __COUNT__ documents indexed by content<br>Built __GENERATED__</div></div><div class="appearance"><label for="appearance">Appearance</label><select id="appearance"><option value="green-black">Green-black</option><option value="pure-black">Pure black</option><option value="light-neutral">Neutral light</option><option value="light-warm">Warm light</option></select></div></div>
+  <div><label for="q">Find a document</label>
+  <input id="q" type="search" placeholder="Catalog number, question or topic…" autocomplete="off" aria-describedby="search-help">
+  <p class="help" id="search-help">Try “safe torque off” or “1769-IQ16”. Press <kbd>/</kbd> to search.</p></div>
   <div class="filters">
-    <select id="fCat"></select>
-    <select id="fFam"></select>
-    <select id="fType"></select>
-    <span class="count" id="count"></span>
+    <div class="field"><label for="fCat">Category</label><select id="fCat"></select></div>
+    <div class="field"><label for="fFam">Product family</label><select id="fFam"></select></div>
+    <div class="field"><label for="fType">Document type</label><select id="fType"></select></div>
+    <button id="clear" type="button">Clear filters</button>
   </div>
   <div class="synnote" id="synnote"></div>
 </header>
-<main><div id="results"></div></main>
+<main><div class="results-heading"><h2>Documents</h2><span class="count" id="count" role="status" aria-live="polite"></span></div><div id="results" tabindex="-1"></div></main>
 <script>
 const DOCS = __DATA__;
 const PAGE = 40;
@@ -411,7 +352,7 @@ function render(){
     hits.sort((a,b) => score(b,q,flat) - score(a,q,flat));
   }
 
-  el('count').textContent = hits.length + (hits.length === 1 ? ' doc' : ' docs');
+  el('count').textContent = `Showing ${Math.min(shown, hits.length)} of ${hits.length} documents`;
   el('synnote').textContent = lastExpansions.length
     ? 'also matching  ' + lastExpansions.join('   ·   ') : '';
   const page = hits.slice(0, shown);
@@ -436,19 +377,20 @@ function render(){
         }).join('')}
         ${d.fw.map(f => `<span class="chip">fw ${esc(f)}</span>`).join('')}
       </div>` : ''}
+      ${d.cu.length ? `<p class="verification">Unverified catalog numbers are leads. Check the PDF before using them.</p>` : ''}
       ${d.k.length ? `<div class="chips">${
         d.k.map(k => `<span class="chip">${esc(k)}</span>`).join('')}</div>` : ''}
       ${d.q.length ? `<details><summary>Answers ${d.q.length} question${
         d.q.length>1?'s':''}</summary><ul>${
         d.q.map(q => `<li>${highlight(q, flat)}</li>`).join('')}</ul></details>` : ''}
     </div>`).join('')
-    : `<div class="empty">Nothing matches that.</div>`;
+    : `<div class="empty"><b>No documents found</b><br>Try fewer words or clear the filters above.</div>`;
 
   if (hits.length > shown){
     const b = document.createElement('button');
     b.id = 'more';
     b.textContent = `Show ${Math.min(PAGE, hits.length - shown)} more of ${hits.length}`;
-    b.onclick = () => { shown += PAGE; render(); };
+    b.onclick = () => { const previous = shown; shown += PAGE; render(); const next = el('results').querySelectorAll('.doc h2 a')[previous]; if (next) next.focus({preventScroll:true}); };
     el('results').appendChild(b);
   }
 }
@@ -465,6 +407,7 @@ function score(d, q, terms){
 
 ['q','fCat','fFam','fType'].forEach(id =>
   el(id).addEventListener('input', () => { shown = PAGE; render(); }));
+el('clear').onclick = () => { ['q','fCat','fFam','fType'].forEach(id => el(id).value = ''); shown = PAGE; render(); el('q').focus(); };
 render();
 el('q').focus();
 </script>
@@ -472,6 +415,9 @@ el('q').focus();
 </html>
 """
 
+
+TEMPLATE = TEMPLATE.replace("__STYLE__", (ROOT / "tools/ui.css").read_text()).replace(
+    "__APPEARANCE__", (ROOT / "tools/appearance.js").read_text())
 
 if __name__ == "__main__":
     sys.exit(main())

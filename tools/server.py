@@ -354,68 +354,21 @@ PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rockwell Library</title>
-<style>
-:root{--bg:#faf9f7;--panel:#fff;--ink:#1b1a18;--muted:#6c6863;--line:#e3ded7;
-      --accent:#b8410e;--soft:#fdf1ea;--chip:#f1ede7}
-@media(prefers-color-scheme:dark){:root{--bg:#16151a;--panel:#1e1d23;--ink:#eceaf0;
-      --muted:#9d98a6;--line:#302e38;--accent:#ff8a5c;--soft:#2a1d18;--chip:#2a2832}}
-*{box-sizing:border-box}
-body{margin:0;height:100vh;display:flex;flex-direction:column;background:var(--bg);
-     color:var(--ink);font:15px/1.5 ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
-header{padding:11px 16px;border-bottom:1px solid var(--line);display:flex;
-       gap:11px;align-items:center;flex-wrap:wrap}
-h1{margin:0;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
-h1 span{color:var(--muted);font-weight:400;font-size:12.5px;margin-left:7px}
-#q{flex:1;min-width:220px;padding:9px 12px;font-size:15px;border:1px solid var(--line);
-   border-radius:8px;background:var(--panel);color:var(--ink)}
-#q:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
-.tabs{display:flex;gap:4px}
-.tab{padding:8px 15px;font-size:13.5px;border:1px solid var(--line);border-radius:8px;
-     background:var(--panel);color:var(--muted);cursor:pointer}
-.tab.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-main{flex:1;display:flex;min-height:0}
-#left{width:44%;min-width:330px;overflow-y:auto;padding:12px 14px;
-      border-right:1px solid var(--line)}
-#right{flex:1;display:flex;flex-direction:column;background:var(--chip);min-width:0}
-#viewer{flex:1;border:0;width:100%;background:var(--chip)}
-#vbar{padding:8px 13px;border-bottom:1px solid var(--line);background:var(--panel);
-      font-size:12.5px;color:var(--muted);display:flex;gap:9px;align-items:center}
-#vbar b{color:var(--accent);font-variant-numeric:tabular-nums}
-#vbar a{margin-left:auto;color:var(--muted)}
-.doc{background:var(--panel);border:1px solid var(--line);border-radius:10px;
-     padding:11px 13px;margin-bottom:8px;cursor:pointer}
-.doc:hover{border-color:var(--accent)}
-.doc h2{margin:0 0 4px;font-size:13.5px;font-weight:600;line-height:1.35}
-.meta{color:var(--muted);font-size:11.5px;display:flex;gap:6px;flex-wrap:wrap}
-.meta b{color:var(--accent)}
-.sum{font-size:12.5px;color:var(--muted);margin:6px 0 0}
-.pg{margin-top:7px;padding-left:9px;border-left:2px solid var(--line);
-    font-size:12px;color:var(--muted)}
-.pg em{color:var(--accent);font-style:normal;font-weight:600;cursor:pointer}
-.pg em:hover{text-decoration:underline}
-#answer{padding:13px 15px;background:var(--panel);border:1px solid var(--line);
-        border-radius:10px;margin-bottom:10px;font-size:14px;white-space:pre-wrap}
-#answer .cite{color:var(--accent);font-weight:600;cursor:pointer}
-#answer .cite:hover{text-decoration:underline}
-.srcs{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:12px}
-.srcs a{display:inline-block;margin:3px 5px 0 0;padding:2px 8px;background:var(--soft);
-        color:var(--accent);border-radius:12px;text-decoration:none;font-weight:600}
-.hint{color:var(--muted);font-size:13px;padding:22px 4px;line-height:1.7}
-.hint code{background:var(--chip);padding:1px 6px;border-radius:4px;font-size:12px}
-.spin{color:var(--accent);font-size:13px;padding:14px 2px}
-@media(max-width:820px){main{flex-direction:column}
-  #left{width:100%;border-right:0;border-bottom:1px solid var(--line);max-height:48vh}}
-</style></head><body>
+<style>__STYLE__</style>
+<script>__APPEARANCE__</script></head><body class="reader">
+<a class="skip" href="#left">Skip to results</a>
 <header>
-  <h1>Rockwell Library<span id="stats"></span></h1>
-  <input id="q" placeholder="Search, or ask a question…" autocomplete="off">
-  <div class="tabs">
-    <button class="tab on" id="tSearch">Search</button>
-    <button class="tab" id="tAsk">Ask</button>
-  </div>
+  <div class="heading"><div><h1>Rockwell Library</h1><span id="stats" role="status">Library statistics loading…</span></div><div class="appearance"><label for="appearance">Appearance</label><select id="appearance"><option value="green-black">Green-black</option><option value="pure-black">Pure black</option><option value="light-neutral">Neutral light</option><option value="light-warm">Warm light</option></select></div></div>
+  <form id="search-form"><label for="q" id="query-label">Search documents</label>
+  <div class="search-row"><input id="q" type="search" placeholder="Catalog number, question or topic…" autocomplete="off" aria-describedby="query-help">
+  <div class="tabs" role="group" aria-label="Query mode">
+    <button type="button" class="tab on" id="tSearch" aria-pressed="true">Search</button>
+    <button type="button" class="tab" id="tAsk" aria-pressed="false">Ask</button>
+  </div><button type="submit" class="primary" id="submit">Search</button></div>
+  <p class="help" id="query-help">Search document text and meaning. Press Enter to submit or <kbd>/</kbd> to focus search.</p></form>
 </header>
 <main>
-  <div id="left"><div class="hint">
+  <div id="left" tabindex="-1" aria-label="Search results and answers" aria-live="polite"><div class="hint">
     <b>Search</b> finds documents — keyword and meaning together, so
     <code>vfd safe stop</code> works even though the manuals say
     “PowerFlex” and “Safe Torque Off”.<br><br>
@@ -426,21 +379,27 @@ main{flex:1;display:flex;min-height:0}
   <div id="right">
     <div id="vbar"><span id="vtitle">No document open</span>
       <a id="vopen" href="#" target="_blank" rel="noopener"></a></div>
-    <iframe id="viewer" title="PDF viewer"></iframe>
+    <div id="viewer-empty" class="empty"><b>Choose a document to read</b><br>Open a search result or citation to view its source page here.</div>
+    <iframe id="viewer" title="PDF viewer" hidden></iframe>
   </div>
 </main>
 <script>
 const $=s=>document.querySelector(s);
 let mode='search';
 
-fetch('/api/stats').then(r=>r.json()).then(s=>{
+fetch('/api/stats').then(r=>{if(!r.ok) throw new Error(); return r.json();}).then(s=>{
   $('#stats').textContent =
     `${s.documents.toLocaleString()} docs · ${(s.pages||0).toLocaleString()} pages · `+
     `${s.vectors.toLocaleString()} vectors`;
-});
+}).catch(()=>{ $('#stats').textContent='Library statistics unavailable'; });
 
 function setMode(m){
   mode=m;
+  $('#tSearch').setAttribute('aria-pressed',m==='search');
+  $('#tAsk').setAttribute('aria-pressed',m==='ask');
+  $('#submit').textContent=m==='ask'?'Ask':'Search';
+  $('#query-label').textContent=m==='ask'?'Ask the library':'Search documents';
+  $('#query-help').textContent=m==='ask'?'Answers use the configured model and cite source pages. Check citations against the PDF.':'Search document text and meaning. Press Enter to submit or / to focus search.';
   $('#tSearch').classList.toggle('on',m==='search');
   $('#tAsk').classList.toggle('on',m==='ask');
   $('#q').placeholder = m==='ask'
@@ -454,8 +413,10 @@ function open_pdf(path,page,label){
   const url='/pdf/'+path.split('/').map(encodeURIComponent).join('/')
             +(page?('#page='+page):'');
   $('#viewer').src=url;
-  $('#vtitle').innerHTML=(label||path.split('/').pop())+(page?' — <b>p.'+page+'</b>':'');
-  const a=$('#vopen'); a.href=url; a.textContent='open in tab';
+  $('#viewer').hidden=false;
+  $('#viewer-empty').hidden=true;
+  $('#vtitle').innerHTML=esc(label||path.split('/').pop())+(page?' — <b>p.'+page+'</b>':'');
+  const a=$('#vopen'); a.href=url; a.textContent='Open PDF in new tab';
 }
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -463,25 +424,29 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 async function doSearch(q){
   $('#left').innerHTML='<div class="spin">Searching…</div>';
   const r=await fetch('/api/search?q='+encodeURIComponent(q));
+  if(!r.ok) throw new Error('Search unavailable');
   const {hits}=await r.json();
-  if(!hits.length){$('#left').innerHTML='<div class="hint">Nothing matched.</div>';return;}
+  if(!hits.length){$('#left').innerHTML='<div class="hint"><b>No documents found</b><br>Try a catalog number or fewer search terms.</div>';return;}
   $('#left').innerHTML=hits.map((h,i)=>`
     <div class="doc" data-i="${i}">
-      <h2>${esc(h.title||h.path.split('/').pop())}</h2>
+      <h2><a href="#" data-p="1">${esc(h.title||h.path.split('/').pop())}</a></h2>
       <div class="meta"><b>${esc(h.publication||'')}${esc(h.revision||'')}</b>
         ${h.pubdate?'<span>'+esc(h.pubdate)+'</span>':''}
         ${h.doc_type?'<span>· '+esc(h.doc_type)+'</span>':''}
         ${h.family?'<span>· '+esc(h.family)+'</span>':''}</div>
       ${h.summary?`<p class="sum">${esc(h.summary)}</p>`:''}
-      ${h.passages.map(p=>`<div class="pg"><em data-p="${p.page}">p.${p.page}</em>
+      ${h.passages.map(p=>`<div class="pg"><a href="#" data-p="${p.page}" aria-label="Open page ${p.page}">p.${p.page}</a>
          ${esc(p.text.slice(0,230))}…</div>`).join('')}
     </div>`).join('');
   [...document.querySelectorAll('.doc')].forEach(el=>{
     const h=hits[+el.dataset.i];
     el.onclick=e=>{
-      const pg=e.target.dataset.p;
-      open_pdf(h.path, pg?+pg:1, esc(h.publication||''));
+      if (!e.target.closest('a')) open_pdf(h.path,1,h.publication||'');
     };
+    el.querySelectorAll('a[data-p]').forEach(link => { link.onclick=e=>{
+      e.preventDefault();
+      open_pdf(h.path,+link.dataset.p,h.publication||'');
+    }; });
   });
 }
 
@@ -490,12 +455,13 @@ async function doAsk(question){
   const r=await fetch('/api/ask',{method:'POST',
     headers:{'Content-Type':'application/json'},body:JSON.stringify({question})});
   const d=await r.json();
+  if(!r.ok && !d.error) throw new Error('Answer unavailable');
   if(d.error){$('#left').innerHTML='<div class="hint">'+esc(d.error)+'</div>';return;}
   const byPub={};
   (d.sources||[]).forEach(s=>{byPub[s.publication+(s.revision||'')]=s;});
   // Turn [PUB p.N] citations into clickable links into the viewer.
   let body=esc(d.answer).replace(/\[([A-Z0-9\-]+[A-Z]?)\s+p\.(\d+)\]/g,
-    (m,pub,pg)=>`<span class="cite" data-pub="${pub}" data-pg="${pg}">[${pub} p.${pg}]</span>`);
+    (m,pub,pg)=>`<a href="#" class="cite" data-pub="${pub}" data-pg="${pg}">[${pub} p.${pg}]</a>`);
   $('#left').innerHTML=`<div id="answer">${body}
     <div class="srcs">${(d.sources||[]).map(s=>
       `<a href="#" data-path="${esc(s.path)}" data-pg="${s.page}"
@@ -507,23 +473,40 @@ async function doAsk(question){
     </div>`;
   const jump=(pub,pg)=>{
     const s=byPub[pub]||(d.sources||[]).find(x=>x.publication===pub);
-    if(s) open_pdf(s.path,+pg,esc(pub));
+    if(s) open_pdf(s.path,+pg,pub);
   };
   document.querySelectorAll('#answer .cite').forEach(c=>{
-    c.onclick=()=>jump(c.dataset.pub,c.dataset.pg);});
+    c.onclick=e=>{e.preventDefault();jump(c.dataset.pub,c.dataset.pg);};});
   document.querySelectorAll('.srcs a').forEach(a=>{
     a.onclick=e=>{e.preventDefault();open_pdf(a.dataset.path,+a.dataset.pg,a.textContent);};});
 }
 
-$('#q').addEventListener('keydown',e=>{
-  if(e.key!=='Enter')return;
-  const v=$('#q').value.trim(); if(!v)return;
-  (mode==='ask'?doAsk:doSearch)(v);
+let pending=false;
+$('#search-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=$('#q').value.trim(); if(!v || pending)return;
+  pending=true;
+  $('#submit').disabled=true;
+  $('#tSearch').disabled=true;
+  $('#tAsk').disabled=true;
+  $('#left').setAttribute('aria-busy','true');
+  try { await (mode==='ask'?doAsk:doSearch)(v); }
+  catch { $('#left').innerHTML='<div class="hint"><b>Unable to complete this request.</b><br>Your query is still above. Try again when the library is available.</div>'; }
+  finally {
+    pending=false;
+    $('#submit').disabled=false;
+    $('#tSearch').disabled=false;
+    $('#tAsk').disabled=false;
+    $('#left').setAttribute('aria-busy','false');
+  }
 });
 $('#q').focus();
 </script></body></html>
 """
 
+
+PAGE = PAGE.replace("__STYLE__", (ROOT / "tools/ui.css").read_text()).replace(
+    "__APPEARANCE__", (ROOT / "tools/appearance.js").read_text())
 
 def main() -> int:
     ap = argparse.ArgumentParser()
